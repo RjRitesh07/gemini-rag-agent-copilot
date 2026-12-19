@@ -64,9 +64,9 @@ User Query (Gradio UI)
 
 | Module | Notebook | Core Focus | Output / Behavior |
 | :--- | :--- | :--- | :--- |
-| **Module 1** | `notebooks/01_semantic_search_faiss_rag.ipynb` | Chunking, embeddings, similarity checks, FAISS persistence | Writes index to `faiss_ai_kb/` |
-| **Module 2** | `notebooks/02_agent_tools_langchain.ipynb` | `@tool` definitions for time, weather, Wikipedia, DDGS, summary | Tool-backed lookups with Gemini |
-| **Module 3** | `notebooks/03_ai_engineer_copilot_gradio.ipynb` | RAG retrieval, live context, history, Gradio `Blocks` UI | Multi-mode chat copilot |
+| **Module 1** | `notebooks/1_semantic_search_faiss_rag.ipynb` | Chunking, embeddings, similarity checks, FAISS persistence | Writes index to `faiss_ai_kb/` |
+| **Module 2** | `notebooks/2_agent_tools_langchain.ipynb` | `@tool` definitions for time, weather, Wikipedia, DDGS, summary | Tool-backed lookups with Gemini |
+| **Module 3** | `notebooks/3_ai_engineer_copilot_gradio.ipynb` | RAG retrieval, live context, history, Gradio `Blocks` UI | Multi-mode chat copilot |
 
 ### 💡 Key Takeaways
 - **Modular Separation:** Keeping indexing, tool definitions, and UI routing in separate notebooks makes debugging and reuse straightforward.
