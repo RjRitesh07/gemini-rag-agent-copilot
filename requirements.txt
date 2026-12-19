@@ -1,0 +1,15 @@
+gradio
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-huggingface
+langchain-text-splitters
+faiss-cpu
+sentence-transformers
+scikit-learn
+pandas
+pypdf
+wikipedia
+ddgs
+requests
