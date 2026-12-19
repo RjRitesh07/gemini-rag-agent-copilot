@@ -1,16 +1,49 @@
-# Gemini RAG Agent Copilot
+<div align="center">
 
-A modular three-part AI engineering project built in Google Colab that combines **semantic search & FAISS RAG**, **reusable LangChain `@tool` functions**, and an **interactive Gradio chat copilot**.
+  <h1>🤖 Gemini RAG Agent Copilot</h1>
 
-## Project Modules
+  <p>
+    <strong>A Modular Three-Part AI Engineering Workflow Combining FAISS RAG, LangChain Tools, and a Gradio Copilot</strong>
+  </p>
 
-| Module | Notebook | Purpose | Key Output / Behavior |
-| :--- | :--- | :--- | :--- |
-| **Module 1** | `notebooks/01_semantic_search_faiss_rag.ipynb` | Chunks sample notes and PDF pages (`researchppr.pdf`), computes embeddings with `all-MiniLM-L6-v2`, checks cosine similarity, and persists a FAISS index. | Saves vector index to `faiss_ai_kb/` (354 total chunks in the Colab run: 4 sample docs + 70 PDF chunks). |
-| **Module 2** | `notebooks/02_agent_tools_langchain.ipynb` | Defines LangChain `@tool` wrappers for Wikipedia, DuckDuckGo search, LLM bullet summarization, clock/date, and Open-Meteo weather. | Invokes tools with `gemini-3.5-flash-lite` for grounded lookups and summaries. |
-| **Module 3** | `notebooks/03_ai_engineer_copilot_gradio.ipynb` | Combines FAISS RAG retrieval, live weather/clock/Wikipedia/DDGS context, chat history, and a Gradio `Blocks` UI. | Supports `Auto (RAG + Tools)`, `RAG Only`, and `Chat Only` modes with a shareable launch link. |
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/LangChain-Tools-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain" />
+    <img src="https://img.shields.io/badge/FAISS-Vector%20Search-009688?style=for-the-badge" alt="FAISS" />
+    <img src="https://img.shields.io/badge/Gradio-UI-FF7C00?style=for-the-badge&logo=gradio&logoColor=white" alt="Gradio" />
+    <img src="https://img.shields.io/badge/Gemini-API-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" />
+  </p>
 
-## Architecture Overview
+</div>
+
+---
+
+## 📌 Project Overview
+
+**Gemini RAG Agent Copilot** is a practical, three-module AI engineering project built in Google Colab that connects **semantic retrieval (FAISS)**, **reusable LangChain `@tool` wrappers**, and an **interactive Gradio chat interface**.
+
+Designed for portfolio review and reproducible experimentation, the project walks through local document chunking, dense embeddings, tool-assisted lookups, and multi-mode conversational routing.
+
+---
+
+## 🎯 Modules & Pipeline Architecture
+
+### 1. 🔎 Semantic Search & FAISS RAG
+- **Document Ingestion:** Splits sample notes and PDF pages (`researchppr.pdf`) into manageable chunks using LangChain text splitters.
+- **Dense Embeddings:** Generates vector representations with `all-MiniLM-L6-v2` and verifies cosine similarity.
+- **Persistent Index:** Saves the FAISS knowledge base to `faiss_ai_kb/` (354 total chunks in the Colab run: 4 sample docs + 70 PDF chunks).
+
+### 2. 🧩 LangChain Agent Tools
+- **Knowledge & Web Retrieval:** Wraps Wikipedia (`WikipediaAPIWrapper`) and DuckDuckGo (`ddgs`) lookups as `@tool` functions.
+- **Utility & Context Tools:** Adds local clock/date checks, LLM bullet summarization, and Open-Meteo geocoding + forecast queries.
+- **Model Invocation:** Calls `gemini-3.5-flash-lite` via `langchain-google-genai` for grounded responses.
+
+### 3. 💬 Gradio Copilot Interface
+- **Interactive UI:** Built with `gradio` (`gr.Blocks`, `gr.ChatInterface`, `gr.themes.Ocean`) and supports a shareable launch link.
+- **Execution Modes:** Switches between `Auto (RAG + Tools)`, `RAG Only`, and `Chat Only` with session chat history.
+- **Graceful Fallback:** Spins up a small in-memory FAISS index if `faiss_ai_kb/` has not been generated yet.
+
+### 🔄 Data Flow
 
 ```text
 User Query (Gradio UI)
@@ -25,41 +58,82 @@ User Query (Gradio UI)
    └── Chat History + Context ─▶ ChatGoogleGenerativeAI (gemini-3.5-flash-lite)
 ```
 
-## Tech Stack
+---
 
-* **LLM & Embeddings:** `langchain-google-genai` (`gemini-3.5-flash-lite`), `langchain-huggingface` / `sentence-transformers` (`all-MiniLM-L6-v2`)
-* **Vector Store & Parsing:** `faiss-cpu`, `langchain-community`, `langchain-text-splitters`, `pypdf`
-* **Tools & APIs:** `wikipedia`, `ddgs`, `requests` (Open-Meteo Geocoding & Forecast REST APIs)
-* **Interface:** `gradio` (`gr.Blocks`, `gr.ChatInterface`, `gr.themes.Ocean`)
+## 📊 Module Breakdown
 
-## Setup & Environment Variables
+| Module | Notebook | Core Focus | Output / Behavior |
+| :--- | :--- | :--- | :--- |
+| **Module 1** | `notebooks/01_semantic_search_faiss_rag.ipynb` | Chunking, embeddings, similarity checks, FAISS persistence | Writes index to `faiss_ai_kb/` |
+| **Module 2** | `notebooks/02_agent_tools_langchain.ipynb` | `@tool` definitions for time, weather, Wikipedia, DDGS, summary | Tool-backed lookups with Gemini |
+| **Module 3** | `notebooks/03_ai_engineer_copilot_gradio.ipynb` | RAG retrieval, live context, history, Gradio `Blocks` UI | Multi-mode chat copilot |
 
-1. Clone the repository and install dependencies:
+### 💡 Key Takeaways
+- **Modular Separation:** Keeping indexing, tool definitions, and UI routing in separate notebooks makes debugging and reuse straightforward.
+- **Zero-Key-Leak Hygiene:** Reading `GOOGLE_API_KEY` from environment variables or Colab Secrets keeps credentials out of version control.
 
-```bash
-git clone [https://github.com/](https://github.com/)<your-username>/gemini-rag-agent-copilot.git
-cd gemini-rag-agent-copilot
-pip install -r requirements.txt
+---
+
+## 🛠️ Tech Stack
+
+- **LLM & Integration:** `langchain-google-genai` (`gemini-3.5-flash-lite`), `langchain`, `langchain-core`, `langchain-community`
+- **Embeddings & Vector Store:** `faiss-cpu`, `langchain-huggingface`, `sentence-transformers` (`all-MiniLM-L6-v2`)
+- **Parsing & Analytics:** `pypdf`, `scikit-learn`, `pandas`, `langchain-text-splitters`
+- **External Tools & APIs:** `wikipedia`, `ddgs`, `requests` (Open-Meteo REST APIs)
+- **Interface & Runtime:** `gradio`, Google Colab
+
+---
+
+## 📂 Repository Structure
+
+```text
+gemini-rag-agent-copilot/
+├── README.md
+├── .gitignore
+├── requirements.txt
+├── notebooks/
+│   ├── 01_semantic_search_faiss_rag.ipynb
+│   ├── 02_agent_tools_langchain.ipynb
+│   └── 03_ai_engineer_copilot_gradio.ipynb
+├── data/
+│   └── sample_docs/          # Place researchppr.pdf here if licensed to share
+└── faiss_ai_kb/              # Ignored locally or generated by Module 1
 ```
 
-2. Configure your Gemini API key (do not hardcode keys in notebooks):
+---
 
-* **Colab:** Add `GOOGLE_API_KEY` under **Secrets** (key icon) in the left sidebar.
-* **Local shell:**
+## 🚀 Quick Start Guide
 
-```bash
-export GOOGLE_API_KEY="your_gemini_api_key_here"
-```
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/gemini-rag-agent-copilot.git
+   cd gemini-rag-agent-copilot
+   ```
 
-## Execution Order
+2. **Set up a virtual environment:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
 
-1. Run **Module 1** first to generate `faiss_ai_kb/` (update the PDF path from `/content/drive/MyDrive/Colab Notebooks/researchppr.pdf` if running locally).
-2. Run **Module 2** to verify individual `@tool` calls (`datetime_tool`, `weather_tool`, `wikipedia_tool`, `duckduckgo_search`, `summarizer_tool`).
-3. Run **Module 3** to launch the Gradio copilot. If `faiss_ai_kb/` is absent, the app falls back to a small in-memory FAISS index.
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## Known Caveats & Limitations
+4. **Configure your API key:**
+   ```bash
+   export GOOGLE_API_KEY="your_gemini_api_key_here"
+   ```
 
-* **Hardcoded key cleanup:** Remove any literal fallback token in `userdata.get("GOOGLE_API_KEY")` `except` blocks before publishing.
-* **Package deprecation:** `langchain-community` emits a deprecation warning in current LangChain releases; standalone packages can replace legacy wrappers over time.
-* **Keyword tool routing:** Module 3 uses simple substring checks (such as `weather`, `mumbai`, `wadala`, `badlapur`, `time`, `wiki`, `news`) rather than native LLM tool-calling loops.
-* **External PDF dependency:** Module 1 expects `researchppr.pdf` in Google Drive unless you point `pdf_path` to a local file.
+5. **Run in order:**
+   - Execute **Module 1** to build `faiss_ai_kb/` (update `pdf_path` from Google Drive if using a local file).
+   - Execute **Module 2** to test individual `@tool` calls.
+   - Execute **Module 3** to launch the Gradio copilot.
+
+---
+
+## 🔮 Future Enhancements
+
+- **Native Tool Calling:** Replace substring/keyword routing in Module 3 with structured LLM tool-calling loops.
+- **Dependency Modernization
